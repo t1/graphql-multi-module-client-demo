@@ -16,3 +16,13 @@ Then start with:
 cd war
 mvn clean wildfly:provision wildfly:dev
 ----
+
+Once the server is running, query the GraphQL endpoint (this uses https://httpie.io[httpie]):
+
+[source,bash]
+----
+http :8080/graphql query='{hello}'
+http :8080/graphql query='{greeting}'
+----
+
+Note: No `jboss-deployment-structure.xml` is needed: the `microprofile-graphql` layer adds the `io.smallrye.graphql*` modules to deployments implicitly, services included, so the typesafe client proxy works out of the box.

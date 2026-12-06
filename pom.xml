@@ -21,7 +21,9 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.properties>true</maven.compiler.properties>
 
-        <smallrye-graphql.version>3.0.0</smallrye-graphql.version>
+        <smallrye-graphql.version>2.18.1</smallrye-graphql.version>
+
+        <skip.surefire.tests>false</skip.surefire.tests>
     </properties>
 
     <dependencies>
@@ -60,7 +62,16 @@
     </dependencies>
 
     <build>
+        <defaultGoal>install</defaultGoal>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.6.1</version>
+                <configuration>
+                    <skip>${skip.surefire.tests}</skip>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>

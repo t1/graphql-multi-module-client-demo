@@ -7,7 +7,7 @@ import org.eclipse.microprofile.graphql.Query;
 
 @GraphQLApi
 public class Greetings {
-    @GraphQLClientApi(endpoint = "http://localhost:8080/service/graphql")
+    @GraphQLClientApi(endpoint = "http://localhost:8080/graphql")
     public interface HelloApi {
         @Query String hello();
     }

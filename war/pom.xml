@@ -25,6 +25,12 @@
             <artifactId>graphql-multi-module-client-demo-service</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>6.1.3</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -38,10 +44,10 @@
                     <debug>true</debug>
                     <feature-packs>
                         <feature-pack>
-                            <location>wildfly@maven(org.jboss.universe:community-universe):current#28.0.1.Final</location>
+                            <location>wildfly@maven(org.jboss.universe:community-universe):current#42.0.1.Final</location>
                         </feature-pack>
                         <feature-pack>
-                            <location>org.wildfly.extras.graphql:wildfly-microprofile-graphql-feature-pack:2.1.0.Final</location>
+                            <location>org.wildfly.extras.graphql:wildfly-microprofile-graphql-feature-pack:2.8.0.Final</location>
                         </feature-pack>
                     </feature-packs>
                     <layers>
@@ -49,6 +55,49 @@
                         <layer>microprofile-graphql</layer>
                     </layers>
                 </configuration>
+                <executions>
+                    <execution>
+                        <id>provision-server</id>
+                        <phase>pre-integration-test</phase>
+                        <goals>
+                            <goal>provision</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>start-server</id>
+                        <phase>pre-integration-test</phase>
+                        <goals>
+                            <goal>start</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>deploy-war</id>
+                        <phase>pre-integration-test</phase>
+                        <goals>
+                            <goal>deploy</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>shutdown-server</id>
+                        <phase>post-integration-test</phase>
+                        <goals>
+                            <goal>shutdown</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
